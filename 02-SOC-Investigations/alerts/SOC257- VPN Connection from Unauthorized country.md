@@ -25,11 +25,15 @@ The alert was triggered by an incoming VPN connection attempt.
 - **Destination Port:** 443 (HTTPS)
 - **Target Asset:** User: Monica
 - **Directionality:** External (Internet) to Internal (Corporate VPN Gateway).
+- <img width="581" height="268" alt="image" src="https://github.com/user-attachments/assets/9e5e9f97-cee1-4242-8c74-f6fa0ffebc80" />
+- <img width="295" height="299" alt="image" src="https://github.com/user-attachments/assets/19886c13-9889-4d11-9c31-11796e5d49cb" />
 
 ### 2. Threat Intelligence Enrichment
 The source IP (`113.161.158.12`) was queried against IP geolocation and Threat Intelligence databases.
 - **Geolocation:** Vietnam.
 - **Reputation:** VirusTotal identified the IP as malicious, confirming it is not a legitimate remote worker traveling abroad, but rather a known hostile actor.
+- 
+<img width="577" height="188" alt="image" src="https://github.com/user-attachments/assets/3356c067-1fda-440a-a537-2acd174f6b85" />
 
 ### 3. Log Correlation & Impact Assessment (The Critical Step)
 To determine if the attack was successful, the raw VPN authentication logs were reviewed in the SIEM.
@@ -82,13 +86,6 @@ The incident is a confirmed **True Positive**. An external threat actor (113.161
 1. **Mandatory Password Reset:** Although the attacker failed the MFA challenge, the fact that they reached the OTP prompt suggests they possessed the correct password for the user "Monica." A mandatory password reset must be enforced for this account immediately.
 2. **Geo-Blocking Enforcement:** Ensure the VPN gateway is configured to automatically drop connections from unauthorized countries at the firewall level, preventing the attacker from even reaching the authentication portal.
 3. **MFA Fatigue Monitoring:** Monitor the account for "MFA Fatigue" attacks, where an attacker continuously spams the user with push notifications hoping they accidentally approve the request.
-
-## Evidence / Screenshots
-<img width="581" height="268" alt="image" src="https://github.com/user-attachments/assets/9e5e9f97-cee1-4242-8c74-f6fa0ffebc80" />
-<img width="295" height="299" alt="image" src="https://github.com/user-attachments/assets/19886c13-9889-4d11-9c31-11796e5d49cb" />
-<img width="577" height="188" alt="image" src="https://github.com/user-attachments/assets/3356c067-1fda-440a-a537-2acd174f6b85" />
-
-
 
 
 ## Skills & Tools Used

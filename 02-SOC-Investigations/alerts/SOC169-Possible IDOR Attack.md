@@ -33,12 +33,14 @@ The source IP (`134.209.118.137`) was queried against Cisco Talos and AlienVault
 A deep dive into the firewall logs for the timeframe surrounding the alert (22:45 to 22:48) revealed a clear automated enumeration pattern.
 - The attacker made 5 consecutive HTTP requests to the `/get_user_info/` endpoint.
 - Each request modified the HTTP parameter sequentially: `?user_id=1`, `?user_id=2`, `?user_id=3`, `?user_id=4`, and `?user_id=5`.
+  <img width="995" height="256" alt="image" src="https://github.com/user-attachments/assets/63ea0ec1-6001-4992-8c02-8ac916d46495" />
 
 ### 4. Impact Assessment (Success Verification)
 To determine if the IDOR exploit successfully extracted data, the HTTP Response Status and Response Sizes were analyzed for the 5 requests.
 - **HTTP Status:** All 5 requests returned a `200 OK` status.
 - **Response Size Variance:** The response sizes were 158, 204, 351, etc. 
 - **Analyst Note:** The variance in response size is the definitive proof of a successful IDOR attack. If the server had blocked the requests (e.g., returning a standard "Access Denied" page), the response sizes would be identical. Because the byte counts varied, it confirms the backend database successfully retrieved and returned different user profiles for each queried ID.
+- 
 
 ### 5. Scheduled Test Verification
 A search of the Email Security system and internal change-management logs for "WebServer1005" and "172.16.17.15" yielded no results. This confirmed the traffic was a hostile attack, not an authorized penetration test.
@@ -81,17 +83,12 @@ The incident is a confirmed **True Positive (Successful)**. An external threat a
 - **Containment Required:** Yes.
 - **Tier 2 Escalation:** Yes.
 - **Closure Reason:** True Positive. Successful data scraping via IDOR vulnerability.
+- <img width="728" height="310" alt="image" src="https://github.com/user-attachments/assets/8fa12f51-6dce-403c-97f4-15bf4c33f09a" />
 
 ## Recommendations
 1. **Remediate Code Logic (Authorization):** The development team must implement Object-Level Access Control. The backend code must verify that the `user_id` being requested mathematically matches the Session ID/Token of the user making the HTTP request.
 2. **Implement UUIDs:** Replace sequential integers (1, 2, 3) with Universally Unique Identifiers (UUIDs) for database records. While this does not fix the underlying authorization flaw, it makes automated enumeration and scraping mathematically impossible.
 3. **WAF Rate Limiting:** Implement strict rate-limiting on the `/get_user_info/` endpoint to block IPs that request an anomalous number of unique user IDs within a short timeframe.
-
-## Evidence / Screenshots
-
-<img width="995" height="256" alt="image" src="https://github.com/user-attachments/assets/63ea0ec1-6001-4992-8c02-8ac916d46495" />
-
-<img width="728" height="310" alt="image" src="https://github.com/user-attachments/assets/8fa12f51-6dce-403c-97f4-15bf4c33f09a" />
 
 
 ## Skills & Tools Used

@@ -23,6 +23,7 @@ The investigation began with the triage of the flagged email delivered to `lars@
 - **Subject:** `RE: Meeting Notes`
 - **Attachment:** `11f44531fb088d31307d87b01e8eabff.zip`
 - **Delivery Status:** Allowed (The message bypassed the gateway and landed in the user's inbox).
+- <img width="1041" height="221" alt="image" src="https://github.com/user-attachments/assets/8a496730-0533-4e71-90de-23116fc67031" />
 
 ### 2. Static Analysis & OSINT
 The `.zip` file was extracted in a sandbox, revealing the spreadsheet `research-1646684671.xls`.
@@ -34,6 +35,9 @@ Because the email was delivered, the next step was verifying if the user interac
 - **Network Log Correlation:** A query for the malicious C2 domain (`nws.visionconsulting.ro`) in the SIEM revealed successful outbound network connections originating from the internal host `172.16.17.57`.
 - **Endpoint Telemetry:** Reviewing the EDR logs for the host `LarsPRD` confirmed the execution chain. The raw log showed `excel.exe` (spawned by `explorer.exe`) making a direct HTTP GET request to the C2 URL. 
 - **Analyst Note:** An Office application (`excel.exe`) making direct outbound web requests to unknown foreign domains is a definitive Indicator of Compromise (IOC).
+- <img width="658" height="221" alt="image" src="https://github.com/user-attachments/assets/8f710a20-1e26-4995-a632-affc1c9bc05d" />
+
+<img width="616" height="436" alt="image" src="https://github.com/user-attachments/assets/51b693b8-89fe-4270-bf6e-4b14358e7eb0" />
 
 ## Analysis and Findings
 The incident is a confirmed **True Positive**. The user "Lars" received a spear-phishing email, extracted the ZIP archive, and opened the malicious Excel document. The user enabled active content, allowing the legacy Excel 4.0 Macros to execute. The macros successfully commanded `excel.exe` to connect to an external C2 server (`nws.visionconsulting.ro`). The host is considered compromised, and the secondary payload was likely downloaded and executed.
@@ -77,12 +81,6 @@ The incident is a confirmed **True Positive**. The user "Lars" received a spear-
 1. **Disable XL4 Macros (GPO):** Microsoft recently introduced the ability to disable legacy Excel 4.0 macros entirely via Group Policy or the Trust Center. Given their high abuse rate and low modern utility, XL4 macros should be disabled globally across the organization.
 2. **ASR Rules:** Implement Microsoft Defender Attack Surface Reduction (ASR) rules to "Block Office applications from creating child processes" and "Block Office applications from initiating executable content."
 3. **Email Gateway Tuning:** Configure the email gateway to quarantine or block emails containing `.zip` archives holding legacy `.xls` files (as opposed to modern `.xlsx` files), particularly from external senders.
-
-## Evidence / Screenshots
-<img width="1041" height="221" alt="image" src="https://github.com/user-attachments/assets/8a496730-0533-4e71-90de-23116fc67031" />
-<img width="658" height="221" alt="image" src="https://github.com/user-attachments/assets/8f710a20-1e26-4995-a632-affc1c9bc05d" />
-<img width="616" height="436" alt="image" src="https://github.com/user-attachments/assets/51b693b8-89fe-4270-bf6e-4b14358e7eb0" />
-
 
 ## Skills & Tools Used
 SIEM Log Correlation, EDR Process Analysis (Office Application Web Requests), Threat Intelligence (VirusTotal/C2AE Sandbox), Phishing Header Analysis, Endpoint Containment, XL4 Macro Triage.

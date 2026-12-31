@@ -20,20 +20,24 @@ The investigation was initiated following an alert for a suspicious POST request
 - **Source IP:** 61.177.172.87
 - **Target Asset:** WebServer1004 (172.16.17.16)
 - **Directionality:** Internet to Corporate Network.
+  
 
 ### 2. Threat Intelligence Enrichment
 The source IP (61.177.172.87) was queried against threat intelligence repositories.
 - **Finding:** VirusTotal identified the IP as highly malicious. The IP is geographically located in China and is associated with active exploitation and scanning activities.
+  <img width="947" height="237" alt="image" src="https://github.com/user-attachments/assets/34eec5a4-1cc0-4dbc-b393-d24f92c07daf" />
 
 ### 3. Network Traffic Analysis
 A query was executed in the Log Management system filtering for the malicious IP.
 - **Finding:** A total of 5 HTTP POST requests originating from the attacker were identified.
 - **Impact Assessment:** Every request returned an **HTTP Response Status of 200 OK**. While a 200 OK alone only proves the web application processed the request, the chronological execution of 5 successive commands indicates an interactive exploitation session.
+  <img width="713" height="392" alt="image" src="https://github.com/user-attachments/assets/fb811d01-47f9-48e5-a324-918e6695fab0" />
 
 ### 4. Endpoint Execution Verification (EDR)
 To definitively confirm whether the command injection was successful, the investigation shifted from the network layer to the endpoint layer. 
 - **Action:** Reviewed the process and terminal logs on WebServer1004.
 - **Finding:** The endpoint logs explicitly displayed the execution of the injected commands (including `whoami`). This confirms that the web application passed the malicious POST body directly to the system shell, resulting in successful Remote Code Execution.
+  <img width="717" height="371" alt="image" src="https://github.com/user-attachments/assets/517365b3-3157-4c7c-a02f-4332458c4909" />
 
 ### 5. Scheduled Test Verification
 A search across the Email Security platform and change management records was conducted for the affected IP addresses, WebServer1004, and standard penetration testing keywords. No authorized testing activity was scheduled.
@@ -82,12 +86,10 @@ The incident is a confirmed **True Positive (Successful)**. The threat actor (61
 3. **Least Privilege:** Ensure the web service account (e.g., `www-data`, `apache`) operates with the absolute minimum privileges required to function, preventing a web compromise from immediately resulting in root-level access.
 4. **Forensic Audit:** Tier 2 Incident Response must conduct a deep forensic audit of WebServer1004 to ensure no backdoors, web shells, or persistence mechanisms were dropped during the 5 command executions.
 
-## Evidence / Screenshots
-<img width="947" height="237" alt="image" src="https://github.com/user-attachments/assets/34eec5a4-1cc0-4dbc-b393-d24f92c07daf" />
 
-<img width="713" height="392" alt="image" src="https://github.com/user-attachments/assets/fb811d01-47f9-48e5-a324-918e6695fab0" />
 
-<img width="717" height="371" alt="image" src="https://github.com/user-attachments/assets/517365b3-3157-4c7c-a02f-4332458c4909" />
+
+
 
 
 ## Skills & Tools Used

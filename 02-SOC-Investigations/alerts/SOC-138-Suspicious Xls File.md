@@ -20,12 +20,15 @@ Attackers frequently use Excel documents equipped with malicious VBA macros or u
 The alert identified a suspicious file hash (`7ccf88c0bbe3b29bf19d877c4596a8d4`) on the endpoint `172.16.17.56`. 
 - **VirusTotal:** The hash was flagged as malicious by 47/66 security vendors. 
 - **Behavioral Analysis:** Reviewing the "Behavior" and "Relations" tabs in VirusTotal and HybridAnalysis revealed the file attempts to make network connections to a Brazilian domain (`multiwaretecnologia.com.br`) and several associated IP addresses, a strong indicator of C2 beaconing.
+- <img width="1000" height="200" alt="image" src="https://github.com/user-attachments/assets/a0ac8ad1-a092-442d-9469-19a8abfb0e92" />
 
 ### 2. Internal Log Correlation (Verifying Execution)
 To determine if the malware successfully executed on the endpoint, internal Log Management was queried using the source IP of the affected machine (`172.16.17.56`).
 - **Network Actions:** Found two outbound connections matching the exact timestamp of the alert (Mar 13, 2021, 08:20 PM).
 - **Destination:** The endpoint communicated with `177.53.143.89` over Port 443. 
 - **Threat Intel Pivot:** Cross-referencing this destination IP back to the VirusTotal Relations report confirmed it is one of the specific malicious IPs contacted by the spreadsheet file in sandbox environments.
+- <img width="1000" height="250" alt="image" src="https://github.com/user-attachments/assets/c5b8253c-1b50-478a-ab93-f1ec3f4da03a" />
+<img width="700" height="300" alt="image" src="https://github.com/user-attachments/assets/b7931a3f-9b55-4d6a-8f2c-c42f1a6a4bcd" />
 
 ### 3. Playbook Execution and Impact Assessment
 - **Threat Indicator:** Defined as *Unknown or unexpected outgoing traffic* due to the confirmed C2 beaconing.
@@ -74,9 +77,9 @@ The incident is a confirmed **True Positive**. The user "Sofia" interacted with 
 4. **Credential Reset:** Issue a mandatory password reset for the user "Sofia" out of an abundance of caution regarding credential-harvesting secondary payloads.
 
 ## Evidence / Screenshots
-<img width="1000" height="200" alt="image" src="https://github.com/user-attachments/assets/a0ac8ad1-a092-442d-9469-19a8abfb0e92" />
-<img width="1000" height="250" alt="image" src="https://github.com/user-attachments/assets/c5b8253c-1b50-478a-ab93-f1ec3f4da03a" />
-<img width="700" height="300" alt="image" src="https://github.com/user-attachments/assets/b7931a3f-9b55-4d6a-8f2c-c42f1a6a4bcd" />
+
+
+
 
 
 

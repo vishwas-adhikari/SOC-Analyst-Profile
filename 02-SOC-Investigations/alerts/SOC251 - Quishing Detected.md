@@ -33,10 +33,13 @@ The investigation began by reviewing the flagged email sent to `claire@letsdefen
 The QR code image embedded in the email body was extracted and decoded.
 - **Hidden Payload URL:** `https://ipfs[.]io/ipfs/Qmbr8wmr41C35c3K2GfiP2F8YGzLhYpKpb4K66KU6mLmL4#`
 - **Analysis:** The attacker utilized the InterPlanetary File System (IPFS) network. Threat actors frequently host phishing pages on IPFS because its decentralized nature makes it incredibly difficult for security teams to issue takedown requests. The URL was queried against VirusTotal and confirmed malicious by multiple vendors.
+- <img width="369" height="138" alt="image" src="https://github.com/user-attachments/assets/b6f5e5d5-4eff-4aaa-8664-6e3413a9f1ff" />
 
 ### 3. Threat Intelligence Enrichment
 The Sender IP (`158.69.201.47`) was analyzed using external threat intelligence platforms. 
 - **Finding:** VirusTotal and other vendors classified the IP as a known malicious source associated with phishing campaigns and spam distribution.
+- 
+<img width="700" height="289" alt="image" src="https://github.com/user-attachments/assets/4ff9c677-598b-4504-bcd0-df66f6986719" />
 
 ### 4. Endpoint Verification (Scope Assessment)
 Internal Log Management and EDR telemetry were reviewed to determine the scope of the attack.
@@ -72,19 +75,13 @@ The incident is a confirmed **True Positive**. The user received a highly decept
 - **Action Taken:** The malicious email was deleted from Claire's inbox and purged from the Exchange server to prevent other users from interacting with it. The host was eventually **Contained**.
 - **Containment Required:** Yes. (To mitigate potential lateral movement using stolen credentials).
 - **Closure Reason:** True Positive. Phishing attack via QR code successfully delivered, requiring credential security protocols.
+- <img width="757" height="177" alt="image" src="https://github.com/user-attachments/assets/a4adb294-fe62-4585-be01-b92ead44a7ae" />
 
 ## Recommendations
 1. **Mandatory Password Reset:** Immediately force a password reset for the user `claire@letsdefend.io`, as it is currently unknown if she provided her credentials via her mobile device.
 2. **Mobile Device Triage (Tier 2):** Escalate to Tier 2 / IT Support to investigate the user's mobile device (if it is corporate-managed) and interview the user to determine if they scanned the code.
 3. **Email Gateway Upgrade:** Ensure the Secure Email Gateway (SEG) utilizes Optical Character Recognition (OCR) and computer vision capabilities. These features allow the gateway to scan images, extract embedded QR codes, and analyze the resulting URLs before delivering the email.
 4. **IPFS Blocking:** Unless there is a strict business requirement, block access to IPFS gateways (`ipfs.io`) at the corporate perimeter, as they are heavily abused for decentralized malware hosting.
-
-## Evidence / Screenshots
-<img width="369" height="138" alt="image" src="https://github.com/user-attachments/assets/b6f5e5d5-4eff-4aaa-8664-6e3413a9f1ff" />
-<img width="700" height="289" alt="image" src="https://github.com/user-attachments/assets/4ff9c677-598b-4504-bcd0-df66f6986719" />
-<img width="757" height="177" alt="image" src="https://github.com/user-attachments/assets/a4adb294-fe62-4585-be01-b92ead44a7ae" />
-
-
 
 
 ## Skills & Tools Used

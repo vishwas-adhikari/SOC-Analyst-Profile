@@ -59,7 +59,7 @@ Once the conditions match, you define the response in the **Rule Response** sect
 
 ---
 
-### 📚 4. The Master Library of SOC Rules
+###  4. The Master Library of SOC Rules
 
 #### **A. Common & Identity Rules**
 *   **Failed Login Attempts:** Consecutive failed logins in security logs.
@@ -100,7 +100,7 @@ SIEMs use multiple channels to ensure the SOC reacts quickly:
 
 ---
 
-### 🌳 6. Decision Tree (Triage Logic)
+###  6. Decision Tree (Triage Logic)
 
 *   **Is it a single failed event?** -> Monitor (Low Priority).
 *   **Is it an 'Allow' on a critical server?** -> **ACT IMMEDIATELY.**
@@ -109,7 +109,7 @@ SIEMs use multiple channels to ensure the SOC reacts quickly:
 
 ---
 
-### 📊 7. Impact Assessment
+###  7. Impact Assessment
 
 *   **Alert Fatigue:** Too many noise-filled rules cause analysts to miss real threats.
 *   **Detection Gaps:** If a log source (like Linux) isn't included, the rules can't fire.
@@ -117,7 +117,7 @@ SIEMs use multiple channels to ensure the SOC reacts quickly:
 
 ---
 
-### 🎯 8. MITRE ATT&CK Mapping
+###  8. MITRE ATT&CK Mapping
 *   **T1078:** Valid Accounts (Identity rules).
 *   **T1110:** Brute Force (Authentication rules).
 *   **T1562:** Impair Defenses (Log Deletion rules).
